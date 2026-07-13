@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    /* YouTube Dark Theme Styling */
+    body {
+      width: 250px;
+      background-color: #0f0f0f;
+      color: #ffffff;
+      font-family: 'Roboto', Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    h2 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    /* Slider Switch Styling */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+    
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #717171;
+      transition: .4s;
+      border-radius: 34px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: #cc0000; /* YouTube Red */
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+    
+    p {
+      font-size: 12px;
+      color: #aaaaaa;
+      margin-top: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <!-- Embedded YouTube-style Play Icon -->
+    <svg height="24" viewBox="0 0 24 24" width="24" fill="#cc0000">
+      <path d="M21.58 6.49c-.23-.86-.91-1.54-1.77-1.77C18.25 4.33 12 4.33 12 4.33s-6.25 0-7.81.39c-.86.23-1.54.91-1.77 1.77C2.03 8.05 2.03 12 2.03 12s0 3.95.39 5.51c.23.86.91 1.54 1.77 1.77 1.56.39 7.81.39 7.81.39s6.25 0 7.81-.39c.86-.23 1.54-.91 1.77-1.77.39-1.56.39-5.51.39-5.51s0-3.95-.39-5.51z"></path>
+      <path d="M10 15l5.19-3L10 9v6z" fill="#ffffff"></path>
+    </svg>
+    <h2>Shorts Blocker</h2>
+  </div>
+
+  <label class="switch">
+    <input type="checkbox" id="toggleSwitch">
+    <span class="slider"></span>
+  </label>
+  
+  <p id="statusText">Blocker is Active</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

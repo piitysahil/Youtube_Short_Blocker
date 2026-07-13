@@ -1,0 +1,18 @@
+/* Only hide elements if the body has the 'shorts-blocked' class */
+
+body.shorts-blocked ytd-guide-entry-renderer:has(a[title="Shorts"]),
+body.shorts-blocked ytd-mini-guide-entry-renderer:has(a[title="Shorts"]) {
+    display: none !important;
+}
+
+body.shorts-blocked ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+body.shorts-blocked ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+body.shorts-blocked ytd-video-renderer:has(a[href^="/shorts/"]),
+body.shorts-blocked ytd-reel-item-renderer {
+    display: none !important;
+}
+
+body.shorts-blocked ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+body.shorts-blocked ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]) {
+    display: none !important;
+}
